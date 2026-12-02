@@ -56,6 +56,7 @@
     b.className = 'rec-reset';
     b.textContent = 'Resetear records';
     b.addEventListener('click', () => {
+      b.blur();
       if (!confirm('¿Borrar todos los records?')) return;
       R.reset();
       after();
