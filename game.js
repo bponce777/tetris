@@ -160,9 +160,12 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
+  if (window.Skins && Skins.current) {
+    Skins.current.drawBlock(context, x, y, colorIndex, size, alpha);
+    return;
+  }
   context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
+  context.fillStyle = COLORS[colorIndex];
   context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
   // highlight
   context.fillStyle = 'rgba(255,255,255,0.12)';
@@ -170,8 +173,14 @@ function drawBlock(context, x, y, colorIndex, size, alpha) {
   context.globalAlpha = 1;
 }
 
+function paintBackground(context, w, h) {
+  const sk = window.Skins && Skins.current;
+  if (sk && sk.background) sk.background(context, w, h);
+}
+
 function drawGrid() {
-  ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--grid-line').trim();
+  const sk = window.Skins && Skins.current;
+  ctx.strokeStyle = (sk && sk.gridColor) || getComputedStyle(document.body).getPropertyValue('--grid-line').trim();
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -189,6 +198,7 @@ function drawGrid() {
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  paintBackground(ctx, canvas.width, canvas.height);
   drawGrid();
 
   // board
@@ -212,6 +222,7 @@ function draw() {
 function drawNext() {
   const NB = 30;
   nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+  paintBackground(nextCtx, nextCanvas.width, nextCanvas.height);
   const shape = next.shape;
   const offX = Math.floor((4 - shape[0].length) / 2);
   const offY = Math.floor((4 - shape.length) / 2);
@@ -330,3 +341,10 @@ themeToggle.addEventListener('click', () => {
 });
 
 init();
+
+// Redibuja al cambiar de skin en caliente (tambien en pausa)
+window.addEventListener('skinchange', () => {
+  if (!current || !next || gameOver) return;
+  draw();
+  drawNext();
+});
