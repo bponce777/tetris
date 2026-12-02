@@ -226,6 +226,7 @@ function endGame() {
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
   overlay.classList.remove('hidden');
+  if (window.RecordsUI) RecordsUI.showGameOver(score);
 }
 
 function togglePause() {
@@ -273,6 +274,7 @@ function init() {
   spawn();
   updateHUD();
   overlay.classList.add('hidden');
+  if (window.RecordsUI) RecordsUI.refresh();
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
