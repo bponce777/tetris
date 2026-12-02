@@ -234,3 +234,12 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* Pausa: controles + nivel inicial */
+#pause-options { margin-top: 12px; font-size: 0.8rem; text-align: center; }
+#pause-options .po-row { display: block; margin-bottom: 6px; }
+#pause-options select { margin-left: 6px; }
+#pause-options .po-hint { display: block; min-height: 1em; margin-bottom: 6px; opacity: 0.7; }
+#controls-panel { list-style: none; padding: 0; margin: 8px 0 0; text-align: left; }
+#controls-panel[hidden] { display: none; }
+#controls-panel li { margin: 3px 0; }
