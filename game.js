@@ -112,6 +112,7 @@ function clearLines() {
     dropInterval = Math.max(100, 1000 - (level - 1) * 90);
     updateHUD();
   }
+  if (window.Records) Records.onLinesCleared(cleared);
 }
 
 function ghostY() {
@@ -222,6 +223,7 @@ function drawNext() {
 
 function endGame() {
   gameOver = true;
+  if (window.Records) Records.onGameOver(lines);
   cancelAnimationFrame(animId);
   overlayTitle.textContent = 'GAME OVER';
   overlayScore.textContent = `Puntuación: ${score.toLocaleString()}`;
@@ -266,6 +268,7 @@ function init() {
   level = 1;
   paused = false;
   gameOver = false;
+  if (window.Records) Records.resetCombo();
   dropInterval = 1000;
   dropAccum = 0;
   lastTime = performance.now();
