@@ -42,7 +42,7 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
-            <li><kbd>P</kbd> pausa</li>
+            <li><kbd>P</kbd>/<kbd>Esc</kbd> pausa</li>
           </ul>
         </div>
       </aside>
@@ -55,8 +55,18 @@
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
+
+    <div id="pause-menu" class="pause-menu hidden" role="dialog" aria-label="Pausa">
+      <div class="pause-box">
+        <p class="pause-title">PAUSA</p>
+        <div id="pause-options"></div>
+        <button id="pause-resume" class="pause-btn pause-btn-primary">Reanudar</button>
+        <button id="pause-restart" class="pause-btn">Reiniciar</button>
+      </div>
+    </div>
   </div>
 
+  <script src="pause.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

@@ -232,13 +232,18 @@ function togglePause() {
   if (gameOver) return;
   paused = !paused;
   if (!paused) {
+    if (window.PauseMenu) PauseMenu.close(); else overlay.classList.add('hidden');
     lastTime = performance.now();
     loop(lastTime);
   } else {
     cancelAnimationFrame(animId);
-    overlayTitle.textContent = 'PAUSA';
-    overlayScore.textContent = '';
-    overlay.classList.remove('hidden');
+    if (window.PauseMenu) {
+      PauseMenu.open();
+    } else {
+      overlayTitle.textContent = 'PAUSA';
+      overlayScore.textContent = '';
+      overlay.classList.remove('hidden');
+    }
   }
 }
 
@@ -273,12 +278,17 @@ function init() {
   spawn();
   updateHUD();
   overlay.classList.add('hidden');
+  if (window.PauseMenu) PauseMenu.close();
   cancelAnimationFrame(animId);
   animId = requestAnimationFrame(loop);
 }
 
 document.addEventListener('keydown', e => {
-  if (e.code === 'KeyP') { togglePause(); return; }
+  if (e.code === 'KeyP' || e.code === 'Escape') {
+    if (!e.repeat) togglePause();
+    return;
+  }
+  if (window.PauseMenu && PauseMenu.isBlocked()) return;
   if (paused || gameOver) return;
   switch (e.code) {
     case 'ArrowLeft':
